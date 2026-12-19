@@ -1,0 +1,17 @@
+# Changelog
+
+All notable changes to this project are documented in this file. The format is
+based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this
+project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+## [0.1.0] - 2026-12-19
+
+### Added
+
+- launchd (macOS) support: services run as user agents of the logged-in user.
+- Rake tasks `quick_service:start`, `stop`, `restart`, `reload`, `enable`,
+  `disable`, `status` and `uninstall`.
+- Configuration in Ruby (`QuickService.configure`) or in `config/quick_service.yml`.
+- Rails integration through a Railtie.

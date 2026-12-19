@@ -1,0 +1,54 @@
+name: Release
+
+# Every push to master (a merged pull request) runs CI and, when it passes,
+# publishes the gem if lib/quick_service/version.rb names a version that is not
+# on RubyGems.org yet. Bump the version to release.
+on:
+  push:
+    branches: [master]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  ci:
+    uses: ./.github/workflows/ci.yml
+
+  release:
+    name: Publish to RubyGems.org
+    needs: ci
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      contents: write # to push the version tag
+      id-token: write # for RubyGems.org trusted publishing
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "4.0"
+          bundler-cache: true
+      - name: Check whether this version is already published
+        id: version
+        run: |
+          version=$(ruby -Ilib -rquick_service/version -e 'print QuickService::VERSION')
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          status=$(curl -s -o /dev/null -w '%{http_code}' "https://rubygems.org/api/v2/rubygems/quick_service/versions/$version.json")
+          if [ "$status" = "200" ]; then
+            echo "quick_service $version is already on RubyGems.org; nothing to release."
+            echo "published=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "published=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Configure Git for the release tag
+        if: steps.version.outputs.published == 'false'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - name: Release quick_service ${{ steps.version.outputs.version }}
+        if: steps.version.outputs.published == 'false'
+        uses: rubygems/release-gem@v1
