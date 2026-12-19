@@ -6,6 +6,8 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-19
+
 ### Fixed
 
 - The Rake tasks were missing in Rails apps when Rails loaded the tasks more
