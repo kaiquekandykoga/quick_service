@@ -154,4 +154,4 @@ https://github.com/kaiquekandykoga/quick_service.
 
 ## License
 
-Released under the [MIT License](LICENSE.txt).
+Released under the [BSD 3-Clause License](LICENSE.txt).

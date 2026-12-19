@@ -15,7 +15,7 @@ Gem::Specification.new do |spec|
     enable, disable and status. macOS (launchd) is supported.
   DESCRIPTION
   spec.homepage = "https://github.com/kaiquekandykoga/quick_service"
-  spec.license = "MIT"
+  spec.license = "BSD-3-Clause"
   spec.required_ruby_version = ">= 3.3"
 
   spec.metadata["homepage_uri"] = spec.homepage
