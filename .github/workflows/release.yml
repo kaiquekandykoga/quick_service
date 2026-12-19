@@ -27,7 +27,7 @@ jobs:
       contents: write # to push the version tag
       id-token: write # for RubyGems.org trusted publishing
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: ruby/setup-ruby@v1
         with:
           ruby-version: "4.0"
