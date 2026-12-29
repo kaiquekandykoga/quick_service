@@ -6,6 +6,8 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-29
+
 ### Changed
 
 - The documentation moved from the README to `doc/USAGE.md` and
