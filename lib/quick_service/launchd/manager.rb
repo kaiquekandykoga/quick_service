@@ -110,6 +110,8 @@ module QuickService
         # make bootstrap fail.
         launchctl.enable(service.label)
         launchctl.bootstrap(path)
+        # launchd only runs the service on load when one of these is set.
+        launchctl.kickstart(service.label) unless service.run_at_load || service.keep_alive
       end
 
       def write_plist(service, path)

@@ -1,7 +1,8 @@
 /.bundle/
 /vendor/
 /coverage/
-/doc/
+/doc/*
+!/doc/*.md
 /pkg/
 /tmp/
 *.gem
