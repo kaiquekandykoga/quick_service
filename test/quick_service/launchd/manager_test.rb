@@ -31,6 +31,26 @@ class ManagerTest < Test::Unit::TestCase
     assert_equal ["/bin/launchctl", "bootstrap", "gui/501", @manager.agent_path(@service)], @launchd.calls.last
   end
 
+  test "start kickstarts a service that launchd does not run on load" do
+    @service.assign(keep_alive: false, run_at_load: false)
+    @manager.start(@service)
+
+    assert_equal %w[print enable bootstrap kickstart], @launchd.subcommands
+    assert_true @launchd.jobs[@label].running
+  end
+
+  test "start does not kickstart a service that launchd runs on load" do
+    [{ keep_alive: true, run_at_load: false }, { keep_alive: false, run_at_load: true }].each do |options|
+      @service.assign(options)
+      @launchd.jobs.clear
+      @launchd.calls.clear
+      @manager.start(@service)
+
+      assert_equal %w[print enable bootstrap], @launchd.subcommands
+      assert_true @launchd.jobs[@label].running
+    end
+  end
+
   test "start leaves a running service alone" do
     @launchd.load(@label)
     @manager.start(@service)

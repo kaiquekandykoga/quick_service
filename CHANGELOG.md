@@ -11,6 +11,11 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - The documentation moved from the README to `doc/USAGE.md` and
   `doc/REFERENCE.md`, which are part of the gem.
 
+### Fixed
+
+- `quick_service:start` and `quick_service:restart` loaded a service with both
+  `keep_alive` and `run_at_load` set to `false`, but did not run it.
+
 ## [0.1.1] - 2026-12-19
 
 ### Fixed

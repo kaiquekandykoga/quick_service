@@ -45,10 +45,13 @@ class FakeLaunchd
   end
 
   def handle_bootstrap(_domain, path)
-    label = File.read(path)[%r{<key>Label</key>\s*<string>([^<]+)</string>}, 1]
+    plist = File.read(path)
+    label = plist[%r{<key>Label</key>\s*<string>([^<]+)</string>}, 1]
     return ["Bootstrap failed: 5: Input/output error", 5] if @jobs.key?(label)
 
-    @jobs[label] = Job.new(path, true, next_pid)
+    # Like launchd, runs the job on load only when one of these keys is true.
+    running = plist.match?(%r{<key>(?:RunAtLoad|KeepAlive)</key>\s*<true/>})
+    @jobs[label] = Job.new(path, running, running ? next_pid : nil)
     ["", 0]
   end
 

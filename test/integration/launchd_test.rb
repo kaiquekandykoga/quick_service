@@ -56,6 +56,15 @@ class LaunchdIntegrationTest < Test::Unit::TestCase
     assert_equal pid, @manager.status(@service).pid
   end
 
+  test "starts a service whatever keep_alive and run_at_load are" do
+    [true, false].product([true, false]) do |keep_alive, run_at_load|
+      @service.assign(keep_alive: keep_alive, run_at_load: run_at_load)
+      @manager.start(@service)
+      wait_for { @manager.status(@service).running }
+      @manager.stop(@service)
+    end
+  end
+
   private
 
   def signals_path
