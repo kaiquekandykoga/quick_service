@@ -6,6 +6,11 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Changed
+
+- The documentation moved from the README to `doc/USAGE.md` and
+  `doc/REFERENCE.md`, which are part of the gem.
+
 ## [0.1.1] - 2026-12-19
 
 ### Fixed
